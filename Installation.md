@@ -3,9 +3,9 @@ To sending emails from AAMKS server we choose ElasticEmail with their Email API.
 ## Register account on ElasticEmail 
 Register free account on https://elasticemail.com/.
 ## Verify your domain
-Verify your email address or domain to sending emails. In Settings go to Domains tab, Manage domains and click button Start verification. Check your mailbox for link to confirm address.
+Verify your email address or domain to sending emails. In Settings go to Domains tab, Manage domains and click button Start verification. Check your mailbox for link to confirm address. Edit /etc/apache2/envvars and set "AAMKS_MAIL_SENDER" as your verified email.
 ## Create an API Key
 Create API Key in Settings go to API tab and create additional API key. Enter name and choose permissions level. "Send email via HTTP" is required. Save API Key to your /etc/apache2/envvars to "AAMKS_MAIL_API_KEY" variable and restart apache "sudo systemctl restart apache2".
 ## Create templates
-You can create your own template or sending raw messages. We use "activation" and "password_reset" names.
-Now, you can sending emails for activation new accounts and for resetting passwords.
+You can create your own template or sending raw messages. We use "activation" and "password_reset" names and passing "url" parameter.
+Now, make sure that "AAMKS_USE_MAIL" is set to 1 and you can sending emails for activation new accounts and for resetting passwords.
