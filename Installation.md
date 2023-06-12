@@ -7,5 +7,5 @@ Verify your email address or domain to sending emails. In Settings go to Domains
 ## Create an API Key
 Create API Key in Settings go to API tab and create additional API key. Enter name and choose permissions level. "Send email via HTTP" is required. Save API Key to your /etc/apache2/envvars to "AAMKS_MAIL_API_KEY" variable and restart apache "sudo systemctl restart apache2".
 ## Create templates
-You can create your own template or sending raw messages. We use "activation" and "password_reset" names and passing "url" parameter.
+You can using our templates. From gui/mail_template folder you can copy code and images and upload them to ElasticEmail server. We use "activation" and "password_reset" names and passing "url" parameter. 
 Now, make sure that "AAMKS_USE_MAIL" is set to 1 and you can sending emails for activation new accounts and for resetting passwords.
