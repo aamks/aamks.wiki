@@ -1,3 +1,7 @@
+# Local installation
+# Network installation
+## Server
+## Workers
 # Set up email service
 To sending emails from AAMKS server we choose ElasticEmail with their Email API. 
 ## Register account on ElasticEmail 
