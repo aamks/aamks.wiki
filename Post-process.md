@@ -33,6 +33,12 @@ The evacuation process is assumed to be finished when all evacuees escaped from 
 However, there are particular and isolated cases when some agents are "stuck". In order to prevent endless evacuation due to the error that cannot be predicted we introduced also another criterion for RSET. If the first criterion (all out) is not met we assume RSET is the time when 98% of agents evacuated successfully plus 30 s. 
 
 
+## Fractional Effective Dose (FED)
+The dose absorbed is a product of evacuation and fire models... 
+
+$$FED=V\times([CO]+[HCN]+[HCl])+[O2]$$
+
+
 ## ~~Structure behaviour (not supported at the moment)~~
 
 # How results are processed?
@@ -50,9 +56,45 @@ Each iteration returns integer value of RSET. Those values gathered together are
 ### Smoke layer height
 ###
 ## Risk assessment
+Risk assessment, as all the other results, are calculated for each iteration separately. Then, at results gathering stage, server averages those parameters for whole scenario. In the future risks statistics will be presented as distributions and plotted in post-process section.
+
+Since one scenario should represent single fire zone  (or its fragment) risk parameters are thus calculated across all floors. The scenario is treated as a whole and there is no floor-division.
+
+The reference where brief theoretical foundation can be found: [S.N. Jonkman, P.H.A.J.M. van Gelder, J.K. Vrijling, An overview of quantitative risk measures for loss of life and economic damage, Journal of Hazardous Materials 99(1), pp.1-30, 2003](https://doi.org/10.1016/S0304-3894(02)00283-2)
+
 ### Individual risk
+We define individual risk as _the death probability of the typical user of the building due to fire_. It is a specific case of the measure defined by the UK's health safety executive. Mathematical formula used to derive this number is as follows:
+
+$$IR=\frac{N_{fatalities}}{N_{present}}$$
+
+where $N_{fatalities}$ is the number of deaths due to fire and $N_{present}$ is the number of people present in the building during the fire.
 ### Societal risk
+There is variety of different measures to describe the level of societal risk. We have implemented some of them in our post-processing module. Some of them, however, contains 
+
+_Weighted risk integral_ takes into account the risk aversion effect. It is integral over probability density function of deaths in fire multiplied by fatalities number to the risk aversion coefficient. We use $\alpha=1.4$ as a default value. In the future user will be able to change this value in advanced settings.
+
+$$WRI = \int x^\alpha f_N(x) dx$$
+
+where $x$ is fatalities number, $\alpha$ is risk aversion coefficient and $f_N(x)$ is PDF of fatalities in fire.
+
+
+_Aggregated weighted risk_ on the other hand is just a product of individual risk defined in previous subsection and number of people affected. In our simulations as affected we assume all the people present in building during the fire.
+
+$$AWR=IR\times N_{present}$$
+
+_Scaled risk integral_ takes into account also the spatial and transitional factors.
+
+$$SRI=\frac{P\cdot IR \cdot T}{A}$$
+
+where $P=\frac{N_{present}+N_{present}^2}{2}$ is population factor, $T$ [1/year] is share of time the area $A$ is occupied by $N_{present}$ persons.
+
 ## Heatmaps
+The intensity of $FED$ intakes is presented graphically on heatmaps. One can use those to identify liabilities of building's layout.
+
+Heatmaps are plotted separately for each floor. Plane section of the floor is divided into structured square mesh with cells of 50 cm dimension. In each iteration $FED\times t$ products are assigned to the proper cell and summed accordingly to agent position. However to make the presented values independent on numbers of iterations matrix of $FED$ sum is divided by number of iterations. 
+
+Darker cells stands for spots where more $FED$ was absorbed by evacuees. (Perfectly white color of cell shows that no doses of toxines/asphyxiants where absorbed at this place through all iterations).
+
 # How to interpret the results?
 ## Threshold values
 ## Life Cost Optimisation (LCO)
