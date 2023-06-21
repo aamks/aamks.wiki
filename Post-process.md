@@ -60,6 +60,8 @@ Risk assessment, as all the other results, are calculated for each iteration sep
 
 Since one scenario should represent single fire zone  (or its fragment) risk parameters are thus calculated across all floors. The scenario is treated as a whole and there is no floor-division.
 
+Usual goal in risk assessment process is to obtain probabilities of certain unfavorable effects. However at this moment our software provides data about the probabilities of those effects **in case of fire**. So, we assume that the fire has already happened and we are looking into the course of events as it goes. Nevertheless, one can obtain [1/year] or [fatalities/year] values or risk by simply multiplying our risk indices by the probability of fire [1/year]. In the future an interface for fire probability assessment will be included in the software.
+
 The reference where brief theoretical foundation can be found: [S.N. Jonkman, P.H.A.J.M. van Gelder, J.K. Vrijling, An overview of quantitative risk measures for loss of life and economic damage, Journal of Hazardous Materials 99(1), pp.1-30, 2003](https://doi.org/10.1016/S0304-3894(02)00283-2)
 
 ### Individual risk
@@ -82,7 +84,7 @@ _Aggregated weighted risk_ on the other hand is just a product of individual ris
 
 $$AWR=IR\times N_{present}$$
 
-_Scaled risk integral_ takes into account also the spatial and transitional factors.
+_Scaled risk integral_ takes into account also the spatial and transitional factors. Remember that in our post-processing module time share is not included. User should multiply the value obtained form our model with $T$ on his/her own.
 
 $$SRI=\frac{P\cdot IR \cdot T}{A}$$
 
