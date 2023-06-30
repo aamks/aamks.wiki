@@ -19,9 +19,12 @@ CFAST returns two sets of results functions, uniform in each layer (accordingly 
     * oxygen ($O_2$).
 
 This detailed data is not directly available from user-level interface of AAMKS. More advanced users, however, can easily access it from worker-level directories, ie. `/home/aamks_users/user1/project1/scenario1/workers/*/` (see chapter ???about catalogues structure???).
+### Combustion chemistry settings
+
+### Yields of species
 
 ### ASET (Available Safe Egress Time)
-
+Available Safe Egress Time is reached when at least one agent reaches $FED=1$. However, utilization of ASET in probabilistic analysis is rather marginal and assisting than decisive.
 
 
 ## Evacuation statistics
