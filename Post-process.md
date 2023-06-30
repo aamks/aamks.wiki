@@ -34,9 +34,62 @@ However, there are particular and isolated cases when some agents are "stuck". I
 
 
 ## Fractional Effective Dose (FED)
-The dose absorbed is a product of evacuation and fire models... 
+Source for this subsection: Purser, D. and McAllister J. Assesment of Hazards to Occupants from Smoke, Toxic Gases and Heat [in:] Hurley, M. et al. SFPE Handbook of Fire Protection Engineering, vol. 3, 5th ed., 2016.
 
-$$FED=V\times([CO]+[HCN]+[HCl])+[O2]$$
+To assess the impact of fire effluents to each evacuee we use Fractional Effective Dose (FED) concept. It states that incapacitating effects of those species ($FED_{CO}$, $FED_{HCN}$, $FED_{HCl}$, $FED_{O_2}$) are mainly additive. However, effect of asphyxants and toxins has to be multiplied by factor of hyperventilation $V_{CO_2}$ caused by rise in carbon dioxide concentration and breathing rate $V_E$. General term for total fractional effective dose $FED_{tot}$ absorbed by an agent form time $t_1$ to $t_2$ is presented below.
+
+$$FED_{tot}= \int_{t_1}^{t_2}((FED_{CO} + FED_{HCN} + FED_{HCl} \cdot V_{CO_2} \cdot V_E + FED_{O_2}) dt$$
+
+where each component is described below.
+
+$FED_{tot}$ is calculated for each individual separately for each time step of evacuation simulation. Concentrations of species are imported form CFAST result files for location of agent at given time. Unless neutral plane is of height 1.8 m lower layer data are used. 
+
+### Model of carbon monoxide component $FED_{CO}$
+Additional references for this subsection: R.D. Stewart, “The Effects of Carbon Monoxide on Man,” Journal of Combustion Toxicology, 1, pp. 167–176 (1974) and  R.D. Stewart et al., “Experimental Human Exposure to High Concentrations of Carbon Monoxide,” Archives of Environmental Health, 26, p. 1 (1973).
+
+Stewart equation was used to model asphyxiating effect of $CO$. It relates $CO$ concentration at given location and time to the level of carboxyhemoglobin $`\%COHb`$ present in blood of victims. Reference level of carboxyhemoglobin that causes incapacitation $`\%COHb_{inc}`$ depends on the activity level: resting, walking or climbing stairs and is 40 %CHb, 30 %CHb and 20 %CHb respectively. At this stage second activity level (40 %CHb) is assumed for whole simulation time.
+
+$`$`FED_{CO}= \frac{3.317\times10^{-5} \cdot {C_{CO}}^{1.036}}{`\%COHb_{inc}`}`$`$
+
+where: $C_{CO}$ is the concentration of carbon monoxide [ppm].
+
+### Model of hydrogen cyanide component $FED_{HCN}$
+An expotential relation derived from experiments on primates was used to assess hydrogen cyanide impact on human.
+$$FED_{HCN} = \frac{{C_{HCN}}^{2.36}}{2.43\times10^7}$$
+
+where: $C_{HCN}$ is the concentration of hydrogen cyanide [ppm].
+
+### Model of hydrogen chloride component $FED_{HCl}$
+Following Purser and McAllister, 2016 we used incapacitating dose of 60,000 ppm$`\cdot`$min as a reference level for assessment of $HCl$ contribution to incapacitation of evacuee. This assumption is compliant with as well 5 min (12,000 ppm) as 30 min (2,000 ppm) concentrations that incapacitated 50% of exposed population.
+$$FED_{HCl} = \frac{C_{HCl}}{60000}$$
+
+where: $C_{HCl}$ is the concentration of hydrogen chloride [ppm].
+
+### Model of hypoxia component $FED_{O_2}$
+The asphyxiating effect of low oxygen concentrations was introduced alongside other species. Nevertheless, positive effect of hyperventilation to organism oxygenation was neglected.
+
+$$FED_{O_2} = \frac{1}{e^{8.13 - 0.54(20.9 - C_{O_2})}}$$
+
+where: $C_{O_2}$ is the concentration of oxygen [%mol].
+
+### Models of hyperventilation component $V_{CO_2}$ and breathing rate $V_E$
+Exposition to small carbon dioxide concentrations increases the breathing rate and, as a consequence, also doses of fire effluents inhaled.
+
+$$V_{CO_2} = e^{0.1903 \cdot C_{CO_2} + 2.0004}$$
+
+where: $C_{CO_2}$ is the concentration of carbon dioxide [%mol].
+
+Hyperventilation factor is then multiplied by actual breathing rate depending on activity level (resting, walking or climbing stairs) and takes 8 l/min, 25 l/min and 50 l/min respectively. At this stage second activity level (25 l/min) is assumed for whole simulation time.
+
+### Probability of incapacitation
+To assess the risk linked to the iteration and, furthermore, to whole scenario we need to convert fractional effective dose obtained for each agent $FED_i$ to the probability of his/her incapacitation $P_{inc,i}$. Following the literature default log-normal distribution was used and $P_{inc} can be defined as its cumulative distribution function.
+$$X \sim LogN(\mu=0|\sigma=1)$$
+
+hence:
+$$P_{inc} = \frac{1}{2}erfc\left(-\frac{log(FED)}{\sqrt{2}}\right)$$
+
+It results in $P_{inc} = 0.5$ for $FED=1$ and $P_{inc} = 0.1143$ for $FED=0.3$ as stated in the Purser and McAllister, 2016.
+
 
 
 ## ~~Structure behaviour (not supported at the moment)~~
