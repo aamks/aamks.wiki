@@ -99,7 +99,7 @@ Iteration output data are processed on each node right after finishing the fire 
 
 
 ## Probability functions
-Basic output statistics are _PDFs (Probability Density Functions)_ and _CDFS (Cumulated Distribution Functions).
+Basic output statistics are _PDFs (Probability Density Functions)_ and _CDFs (Cumulative Distribution Functions).
 
 ### CDF of RSET 
 Each iteration returns integer value of RSET. Those values gathered together are used
@@ -109,7 +109,7 @@ Each iteration returns integer value of RSET. Those values gathered together are
 ### Smoke layer height
 ###
 ## Risk assessment
-Risk assessment, as all the other results, are calculated for each iteration separately. Then, at results gathering stage, server averages those parameters for whole scenario. In the future risks statistics will be presented as distributions and plotted in post-process section.
+Risk assessment, as all the other results, are calculated for each iteration separately. Then, at results gathering stage, server averages those parameters for whole scenario. In the future risks statistics will be available in post-process section.
 
 Since one scenario should represent single fire zone  (or its fragment) risk parameters are thus calculated across all floors. The scenario is treated as a whole and there is no floor-division.
 
@@ -123,6 +123,9 @@ We define individual risk as _the death probability of the typical user of the b
 $$IR=\frac{N_{fatalities}}{N_{present}}$$
 
 where $N_{fatalities}$ is the number of deaths due to fire and $N_{present}$ is the number of people present in the building during the fire.
+
+Number of fatalities is derived with MonteCarlo sampling from the set of Bernoulli distributions of incapacitation for each agent.
+
 ### Societal risk
 There is variety of different measures to describe the level of societal risk. We have implemented some of them in our post-processing module. Some of them, however, contains 
 
