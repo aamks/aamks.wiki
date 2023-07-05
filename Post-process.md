@@ -82,7 +82,7 @@ $$V_{CO_2} = e^{0.1903 \cdot C_{CO_2} + 2.0004}$$
 
 where: $C_{CO_2}$ is the concentration of carbon dioxide [%mol].
 
-Hyperventilation factor is then multiplied by actual breathing rate depending on activity level (resting, walking or climbing stairs) and takes 8 l/min, 25 l/min and 50 l/min respectively. At this stage second activity level (25 l/min) is assumed for whole simulation time.
+Hyperventilation factor is then multiplied by actual breathing rate depending on activity level (resting, walking or climbing stairs) and takes 8 l/min, 25 l/min and 50 l/min respectively.
 
 ### Probability of incapacitation
 To assess the risk linked to the iteration and, furthermore, to whole scenario we need to convert fractional effective dose obtained for each agent $FED_i$ to the probability of his/her incapacitation $P_{inc,i}$. Following the literature default log-normal distribution was used and $P_{inc} can be defined as its cumulative distribution function.
