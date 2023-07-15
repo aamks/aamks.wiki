@@ -1,3 +1,5 @@
+**WIKI PAGES ARE CURRENTLY UNDER DEVELOPMENT**
+
 # What results are available in AAMKS v2.0.0?
 AAMKS offers a variety of statistics to quantify and describe comprehensively the level of fire safety in the building. As Monte Carlo approach is used to evaluate those quantities the vast majority of parameters is expressed as probabilities functions or risks. However, this section provides the description of parameters and methods used to evaluate those summaries.
 
@@ -19,9 +21,6 @@ CFAST returns two sets of results functions, uniform in each layer (accordingly 
     * oxygen ($O_2$).
 
 This detailed data is not directly available from user-level interface of AAMKS. More advanced users, however, can easily access it from worker-level directories, ie. `/home/aamks_users/user1/project1/scenario1/workers/*/` (see chapter ???about catalogues structure???).
-### Combustion chemistry settings
-
-### Yields of species
 
 ### ASET (Available Safe Egress Time)
 Available Safe Egress Time is reached when at least one agent reaches $FED=1$. However, utilization of ASET in probabilistic analysis is rather marginal and assisting than decisive.
@@ -157,7 +156,24 @@ Heatmaps are plotted separately for each floor. Plane section of the floor is di
 
 Darker cells stands for spots where more $FED$ was absorbed by evacuees. (Perfectly white color of cell shows that no doses of toxines/asphyxiants where absorbed at this place through all iterations).
 
+## Comparing scenarios
+Post-processing module allows to compare multiply scenarios within one project. There are several plots available in this module - each scenario is shown in them as a separate data series:
+* fatalities number probability density functions;
+* frequency-fatalities number curves;
+* ASET and RSET cumulative distribution functions (CDFs);
+* maximum temperature CDFs;
+* minimal visibility CDFs;
+* minimal layer interface level CDFs.
+
+Moreover, risk indices and multisimulation summary outputs are gathered across all compared scenarios. They are set together in separate columns in order to be easily cross-referenced.
+
+Also detailed data and pictures downloads are available. Separate txt files and CSV databases for each scenario are compressed to ZIP archive as well as figures with multiple scenarios plotted.
+
+Comparison is launched on-demand and involves executing post-processing command for each scenario, so the most actual results are gathered and imported to comparing module. Then all plots are created and archive prepared.
+
+<!--
 # How to interpret the results?
 ## Threshold values
 ## Life Cost Optimisation (LCO)
 ## As Low As Reasonable Applicable (ALARP)
+-->
