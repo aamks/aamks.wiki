@@ -11,6 +11,9 @@ Within the project one can specify many scenarios (at least one). Those represen
 
 # Project form
 Easy mode has some default values prescribed. Switching to advanced mode allows to control all variables of the multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of British standards and affects pre-evacuation time and some fire parameters...
+
+**Keep in mind that default values are only literature-based suggestions and are certainly not suitable for many real-word cases. We strongly advise users to perform their own research and choose input values with full awareness.**
+
 ## General settings
 ### Number of simulations
 ### Simulation time
@@ -51,17 +54,28 @@ _Default: depending on building type._
 _Default: 0.35 (see section X.X of CFAST User Guide._
 ### *Combustion chemistry settings
 
-You can choose from variety of predefined fuels in AAMKS. They are implemented as a set of several prescribed values required by CFAST for combustion modeling: molecular formula ($C$, $H$, $O$, $N$, $Cl$ available), species yields (pre and post flashover), heat of combustion. All materials that are implemented in the software can be found in the table (sources: ...).
+You can choose from variety of predefined fuels in AAMKS. They are implemented as a set of several prescribed values required by CFAST for combustion modeling: molecular formula ($C$, $H$, $O$, $N$, $Cl$ available), species yields, heat of combustion. All materials that are implemented in the software can be found in the table below (sources: Table A.39 in: Hurley M.J. et al. _SFPE Handbook of Fire Protection Engineering_, ed. 5, 2016; Purser D. _Toxic Combustion Product Yields as a Function of Equivalence Ratio and Flame Retardants in Under-Ventilated Fires: Bench-Large-Scale Comparisons_, 2016 and Stec A. and Hull R. _Fire toxicity_, 2011; McKenna S. and Hull R. _The fire toxicity of polyurethane foams_ [HCN yields]).
 
 |     Name           | Molecular formula | $H_u$ [MJ/kg] | $y_{Soot}$ [g/g] | $y_{CO}$ [g/g] | $y_{HCN}$ [g/g] |
-|--------------------|-------------------|---------------|------------------|----------|-----------|
-| Cellulose | $C_{12} H_{20} O_{10}$     |            |          |           |           |
-| Poly(vinyl chlorine) | $C_2H_3Cl$      |            |          |           |           |  
-| Poly(methyl methacrylate)|$C_5 H_8 O_2$|            |          |           |           |
-| Polypropylene       |   $C_3 H_6$      |            |          |           |           |
-| Polyethylene       |    $C_2 H_4$      |            |          |           |           |
-| Polyurethane       |                   |            |          |           |           |
-| Polystyrene        |      $C_8 H_8$    |            |          |           |           |
+|--------------------|-------------------|---------------|------------------|----------------|-----------------|
+| Wood       |$CH_{1.7}O_{0.72}N_{0.001}$|        17.1   |       0.015      |      0.004     |         0.126   |
+| Poly(vinyl chlorine) | $C_2H_3Cl$      |        16.4   |       0.113      |      0.903     |          -      |  
+| Poly(methyl methacrylate)|$C_5 H_8 O_2$|        25.2   |       0.022      |      0.010     |          -      |
+| Polypropylene       |   $C_3 H_6$      |        43.4   |       0.059      |      0.024     |          -      |
+| Polyethylene       |    $C_2 H_4$      |        43.6   |       0.060      |      0.024     |          -      |
+| Polyurethane       |$CH_{1.2}O_{0.2}N_{0.08}$|  28     |       0.113      |      0.024     |         0.006   |
+| Polystyrene        |      $C_8 H_8$    |        39.2   |       0.164      |      0.060     |          -      |
+<!--| Cellulose | $C_{12} H_{20} O_{10}$     |               |                  |                |         ?       |--->
+
+Note that all fire effluents yields are obtained from well-ventilated fire experiments. We assumed developing fire to be well-ventilated and though fully-developed fire to be ventilation-controlled. To obtain ventilation-controlled production rates we use following factors to multiply yields:
+
+|Parameter|Ventilation-controlled coefficient|
+|-------|--------------|
+| $y_{Soot}$|     2.5      |
+| $y_{CO}$  |     50       |
+| $y_{HCN}$ |     200      |
+
+Those values were proposed as a very rough approximation of data presented in figures 36.38-36.39 in Khan M.M. et al. _Combustion Characteristics of Materials and Generation of Fire Products_ in: Hurley M.J. et al. _SFPE Handbook of Fire Protection Engineering_, ed. 5, 2016.
 
 User can choose either one fuel to be burning in the scenario or fuel to be chosen randomly from the databse (uniform distribution). There is also a possibility to specify user-defined fuel properties.
 
