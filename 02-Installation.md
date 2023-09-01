@@ -1,7 +1,14 @@
 # Local installation
 # Network installation
+To try out the version our team currently work on, please contact us at projectaamks@gmail.com.
+## Docker installation
+Visit this site to learn more about docker-based installation: https://aamks.szach.in/?node=download. Be informed that this is not the latest version of the software.
 ## Server
+Download the software and run `server_install.sh` from `installer`.
 ## Workers
+Download the software and run `worker_install.sh` from `installer`.
+## Gearman configuration
+Add all workers to gearman using `manager.py` from `manager`.
 # Set up email service
 To sending emails from AAMKS server we choose ElasticEmail with their Email API. 
 ## Register account on ElasticEmail 
