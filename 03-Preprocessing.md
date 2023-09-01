@@ -1,3 +1,5 @@
+**WIKI PAGES ARE CURRENTLY UNDER DEVELOPMENT**
+
 # Initializing new multisimulation
 ## Adding a project
 The basic instance of multisimulation is project. It basically represents project in design terms, for example the building or fire zone. For example Fire Zone no. 2 of Sleep-well Hotel on The Moon. 
