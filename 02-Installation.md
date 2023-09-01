@@ -1,4 +1,7 @@
+**WIKI PAGES ARE CURRENTLY UNDER DEVELOPMENT**
+
 # Local installation
+Run local and worker installation on the same machine. Remember to set up `AAMKS_WORKER` to local and worker/server IPs to localhost.
 # Network installation
 To try out the version our team currently work on, please contact us at projectaamks@gmail.com.
 ## Docker installation
