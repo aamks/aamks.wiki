@@ -6,8 +6,133 @@ Within the project one can specify many scenarios (at least one). Those represen
 
 # Creating building layout
 ## Drawing in A-painter
+Choose the entity you want to draw. Most of them has rectangular shape. You can use keyboard shortcuts (lowercase letters in the left of each button), i.e. hit `r` to activate drawing ROOM entities. Note that A-painter use centimeters as length unit. Use `Help` in the upper right corner to learn more.
+
 ## Entities
+|Entity|Key|Name|Comment|
+|------|---|----|-------|
+|ROOM|r|Room|Basic compartment for fire and evacuation sub-models|
+|COR|c|Corridor|Like room but with one dimension much larger than the other|
+|DOOR|d|Door|Regular door|
+|HOLE|z|Hole|Hole in the compartment boundary|
+|WIN|w|Window|Window|
+|STAI|s|Staircase|Staircase stretching through many floors|
+|HALL|a|Hall|Compartment stretching through many floors, agents can move only on its base|
+|DCLOSER|q|Door|Door with automatic closer|
+|DELECTR|e|Door|Door with electromagnetic holder and closer|
+|OBST|o|Obstacle|Obstacle for agents|
+|VVENT|b|Vent|Natural ventilation opening|
+|MVENT|m|Fan|Mechanical ventilation fan|
+|EVACUEE|f|Evacuee|Specify deterministic location of occupants|
+|FLOOR_TELEPORT|k|Teleport|Entity moving agents to the floor beneath|
+|FIRE|y|Fire|Specify deterministic location of a fire|
+
+### Room
+Basic compartment for fire and evacuation sub-models. Should have at least one exit (door or hole). In CFAST this is `&COMP` entity.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+|`enter`|-|yes|Is this room available for agents to evacuate.|
+|`density`|$pers/m^2$|auto|Density of occupants in this entity. When `auto` values are drawn from the form.|
+
+### Corridor
+Long but narrow compartment for fire and evacuation sub-models. Should have at least one exit (door or hole). In CFAST this is `&COMP` entity with `HALL=.TRUE.`. Some fire statistics (maximum temperature, minimum visibility, minimum neutral plane elevation) are gathered for those entities separately.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+|`enter`|-|yes|Is this room available for agents to evacuate.|
+|`density`|$pers/m^2$|auto|Density of occupants in this entity. When `auto` values are drawn from the form.|
+
+### Door
+Opening that is always available in evacuation sub-model. In fire sub-model the probability of being open is taken from the form for different types of door (regular, with automatic closers and with electromagnetic holders).
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor base, +200|Boundaries of entity on vertical axis.|
+|`exit`|-|auto|`auto` - door known for all occupants, `primary` - door known for many occupants, `secondary` - door known for personnel only.|
+### Hole
+Constantly open, in both fire and evacuation sub-models, opening.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+### Window
+Opening that can be closed, partially open or fully open. Probabilities of each openness state are dependent on exterior temperature and defined in the form.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor base +100, +250|Boundaries of entity on vertical axis.|
+### Staircase
+Rectangular entity modeling staircase. In CFAST this is `&COMP` entity with `SHAFT=.TRUE.`.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+|`enter`|-|yes|Is this room available for agents to evacuate.|
+|`density`|$pers/m^2$|auto|Density of occupants in this entity. When `auto` values are drawn from the form.|
+
+### Hall
+Rectangular entity modeling compartments stretching through many floors, for example atria. In CFAST this is `&COMP` entity. Evacuees are allowed to travel only on the base of this entity. 
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+|`enter`|-|yes|Is this room available for agents to evacuate.|
+|`density`|$pers/m^2$|auto|Density of occupants in this entity. When `auto` values are drawn from the form.|
+
+### Obstacle
+Obstacle for agents. Used for modeling fittings or other objects disrupting evacuation process.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+
+### Vent
+Natural ventilation opening. It is placed on the ceiling of the compartment. Probability of openness is defined in the form.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|ceiling -4, +4|Boundaries of entity on vertical axis.|
+
+### Staircase
+Rectangular entity modeling staircase. In CFAST this is `&COMP` entity with `SHAFT=.TRUE.`.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+|`enter`|-|yes|Is this room available for agents to evacuate.|
+|`density`|$pers/m^2$|auto|Density of occupants in this entity. When `auto` values are drawn from the form.|
+
+### Fan
+
+### Evacuee
+Deterministically placed evacuee. This location is his initial position in every iteration.
+
+_No extra parameters._
+
+### Teleport
+Triangular entity moving agents to the floor beneath. Agents are heading to the triangle base and when they are close (50 px or less) they are moved to the lower floor with translation to the triangle tip.
+
+|Parameter|Unit|Default|Description|
+|-|-|-|-|
+|`z`|$cm$|floor height|Boundaries of entity on vertical axis.|
+
+### Fire
+Deterministically placed fire. This room is room of fire origin in every iteration. Also fire area is taken from this entity.
+
+
 ## Hints
+### Staircase example
+Floor 0 (with final exit):
+
+<img src="https://github.com/aamks/aamks/assets/27781986/a1ee5861-e457-4aa1-b018-b9f5ec2e9d5b" width=200>
+
+Upper floors (> 0):
+
+<img src="https://github.com/aamks/aamks/assets/27781986/6fad3dc3-cfbd-4a3d-a6d1-4c4f5ff1e878" width=200>
+
 
 # Project form
 Easy mode has some default values prescribed, however **is not supported at the moment**. Switching to advanced mode allows to control all variables of the multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of British standards and affects pre-evacuation time and some fire parameters...
