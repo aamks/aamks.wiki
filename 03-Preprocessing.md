@@ -10,7 +10,7 @@ Within the project one can specify many scenarios (at least one). Those represen
 ## Hints
 
 # Project form
-Easy mode has some default values prescribed. Switching to advanced mode allows to control all variables of the multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of British standards and affects pre-evacuation time and some fire parameters...
+Easy mode has some default values prescribed, however **is not supported at the moment**. Switching to advanced mode allows to control all variables of the multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of British standards and affects pre-evacuation time and some fire parameters...
 
 **Keep in mind that default values are only literature-based suggestions and are certainly not suitable for all real-word cases. We strongly advise users to perform their own research and choose input values with full awareness.**
 
@@ -148,11 +148,6 @@ Parameters of triangular distribution of Heat Release Rate Per Unit Area.
 
 _Real numbers_ $[kW/s^2]$_; default: depending on the building type._
 
-### *Fire area coefficient
-Parameters of Pareto distribution of maximum fire area.
-
-_Real numbers_ $[kW/s^2]$_; default: depending on the building type._
-
 ### *Radiative factor
 _Default: 0.35 (see section 6.1 of CFAST User's Guide)._
 
@@ -257,3 +252,48 @@ _Real numbers; default: see table below._
 |     `ROOM`| `COR`| `STAI`| `HALL`|
 |----------|-------------------|---------------|------------------|
 |0.33|0.05|0.05|0.05|
+
+
+## Rescue sub-model
+### Model
+Models of different complexity can be chosen. The default one (0) is simple model where extinguishing operations are implicitly taken into account with reducing fire area acc. to Pareto distribution [ref required]. The other option (1) is complex model introducing water application by firefighters in a direct way [Kuziora 2023].
+
+_Default: Pareto simple model (0)_
+
+### Pareto fire area
+Parameters of Pareto distribution of fire area.
+
+_Real numbers_ $[m^2]$_; default: b=0.668, scale=0.775_
+
+### Transmission
+How Fire Service is informed about the fire. Phone call (1) or automatic signal transmission from FACP (0). 
+
+_Default: phone call (0)._
+
+### Times
+Set of times parameters of fire scenario. To be set only when Kuziora's model is used.
+
+`detection` - time from fire initiation to the detection. Its not related to the CFAST devices activation because rescue sub-model is used to create CFAST input HRR curve.
+
+`T1` - confirmation time for security (_I'm aware of the alarm_).
+
+`T2` - confirmation of the fire event (_There's really a fire there_).
+
+`processing` - time for processing the alarm at dispatch center.
+
+### Fire Unit
+Distances from the nearest Fire Units. User should define distances to two nearest units.
+
+_Real numbers_ $>0\ [km]$.
+
+### Firehoses
+Parameters of firehoses' system used by the model to calculate pressure loss along the hoses.
+
+_Real numbers_ $>0\ [m]$.
+
+### Nozzles
+Time intervals (each calculated from fire unit arrival) required for setting up subsequent fire nozzles operating. Put $-1$ value if nozzle will never be ready.
+
+_Real numbers_ $>0\ [s]$.
+
+
