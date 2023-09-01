@@ -1,3 +1,6 @@
+**WIKI PAGES ARE CURRENTLY UNDER DEVELOPMENT**
+
+
 # What AAMKS is?
 AAMKS is the tool for fire risk assessment support. (...)
 
