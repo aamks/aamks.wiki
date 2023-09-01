@@ -1,5 +1,7 @@
+**WIKI PAGES ARE CURRENTLY UNDER DEVELOPMENT**
+
 # Requirements
-Environment should be configured according to [this wiki page](https://github.com/aamks/aamks/wiki/01-Installation/)
+Environment should be configured according to [this wiki page](https://github.com/aamks/aamks/wiki/02-Installation/)
 # Launching multisimulation
 Hit `Launch` button in the menu. Wait until you see green dialog `X simulations launched`.
 # Logs
