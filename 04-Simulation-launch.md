@@ -17,7 +17,7 @@ H:server_name:633--> OK
 
 `NO (Y)` or `OK` are halting statuses. Both means that cancelling request was send to the server. `OK` means that server found the job in queue and will ignore it if it was not sent to worker yet (but at the moment you won't know if it did). `NO (Y)` means that your job has not been found in queue and `Y` is status read from PSQL database. PSQL status `halted` means that this job has already been halted.
 
-If `Y` is empty or if you received different output on 'Halt jobs' site, please contact your administrator.
+If `Y` is empty or if you received different output on 'Halt jobs' site than described above, please contact your administrator.
 
 # Logs
 There is limited access to AAMKS logs due to its scattered architecture. Your administrator can provide you with some logs and you should look for the reason of errors with his/her help.
