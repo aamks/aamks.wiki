@@ -18,7 +18,7 @@ Jobs that are in queue but has not been sent to workers yet can be canceled remo
 
 `NO` or `OK` are halting statuses. Both means that cancelling request was send to the server. `OK` means that server found the job in queue and will ignore it if it was not sent to worker yet (but at the moment you won't know if it did). `NO` means that your job has not been found in gearman's queue. There can be few causes of that, but the most probable is that it is job that is already finished and not present in queue anymore.
 
-To learn more about status codes see 
+To learn more about status codes look at [this section](https://github.com/aamks/aamks/wiki/04-Simulation-launch#status-codes).
 
 ## Check status
 You can check what is the status of your multisimulation's iterations. Push 'Check status' button. You will find there all iterations of the scenario with their status code and short description.
