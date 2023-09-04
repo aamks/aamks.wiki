@@ -136,6 +136,15 @@ Upper floors (> 0):
 <img src="https://github.com/aamks/aamks/assets/27781986/6fad3dc3-cfbd-4a3d-a6d1-4c4f5ff1e878" width=200>
 
 
+### Introduce queuing effect at final exit
+
+Agents are removed form the simulation (marked as egressed) if they are in 50 px distance form the door. If you want them to queue at final exit add narrow (>50 px) corridor with compartment-wide door **behind** final exit (see picture below). Agents will be removed from the floor when they threaded their way through the final exit of yours.
+
+![image](https://github.com/aamks/aamks/assets/27781986/6e32c1a9-637c-4f77-8347-602993b5bb8e)
+
+
+
+
 # Project form
 Easy mode has some default values prescribed, however **is not supported at the moment**. Switching to advanced mode allows to control all variables of the multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of British standards and affects pre-evacuation time and some fire parameters...
 
