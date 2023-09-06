@@ -49,6 +49,8 @@ You can check what is the status of your multisimulation's iterations. Push 'Che
 
 Convergence check can be launched with **Check convergence** button placed in the upper part of the website. Convergence is based on individual risk parameter. Along with processing other results AAMKS will check how mean individual risk has cumulatively changed in subsequent iterations. Those values are enclosed by Root Mean Squared Error boundaries. Also mean value of risk for all available data is plotted as grey horizontal dashes.
 
+Since whole postprocess is launched to calculate convergence all results will be available in **Summary** section when you use **Check convergence** button.
+
 # Logs
 There is limited access to AAMKS logs due to its scattered architecture. Your administrator can provide you with some logs and you should look for the reason of errors with his/her help.
 # Troubleshooting 
