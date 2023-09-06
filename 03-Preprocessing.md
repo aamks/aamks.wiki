@@ -337,6 +337,8 @@ _Real numbers_ $\geq 0$ $[g/g]$
 ### Fire load
 Parameters of log-normal distribution of fire load **density**. Divided to 'ROOM' and other comparments ('COR', 'HALL', 'STAI').
 
+Use [this aplet](https://homepage.divms.uiowa.edu/~mbognar/applets/lognormal.html) for assessing log-normal distributions parameters.
+
 _Real numbers_ $\geq 0$ $[MJ/m^2]$
 
 
