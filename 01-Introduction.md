@@ -27,6 +27,8 @@ RVO2 and navmesh technologies are used to model evacuation. No social behaviors 
 ## Books
 Adam Krasuski, _Multisimulation: stochastic simulations for the assessment of building fire safety_, Repozytorium Cyfrowe APoż, accessed September 1, 2023, https://bibliotekasgsp.locloud.pl/items/show/120.
 ## Journal articles
-Krasuski A. et al., _Risk-aware decision maiking in safety investments---Applcation of stochastic simulations and judgment value method_, Fire Safety Journal, 2022
+Krasuski A. et al., _Risk-aware decision maiking in safety investments---Applcation of stochastic simulations and judgment value method_, Fire Safety Journal, 2022 (https://doi.org/10.1016/j.firesaf.2021.103491)
+
+Krasuski A. and Kreński K., _A-Evac: The Evacuation Simulator for Stochastic Environment_, Fire Technology, 2019 (https://doi.org/10.1007/s10694-019-00827-7)
 ## Video tutorials
  (...)
