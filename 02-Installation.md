@@ -12,6 +12,11 @@ Download the software and run `server_install.sh` from `installer`.
 Download the software and run `worker_install.sh` from `installer`.
 ## Gearman configuration
 Add all workers to gearman using `manager.py` from `manager`.
+## Network configuration
+Since 2023-09-20 AAMKS is designed to operate in local networks. One should configure server and workers to share resources and communicate with each other.
+### Mounting resources
+### Setting up communication protocols
+### Whatever else should be done
 # Set up email service
 To sending emails from AAMKS server we choose ElasticEmail with their Email API. 
 ## Register account on ElasticEmail 
