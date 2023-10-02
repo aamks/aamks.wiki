@@ -10,6 +10,9 @@ Within the project one can specify many scenarios (at least one). Those represen
 ## Drawing in A-painter
 Choose the entity you want to draw. Most of them has rectangular shape. You can use keyboard shortcuts (lowercase letters in the left of each button), i.e. hit `r` to activate drawing ROOM entities. Note that A-painter use centimeters as length unit. Use `Help` in the upper right corner to learn more.
 
+There are four types of entities that are available to agents to walk on: ROOM, COR, HALL and STAI. Although those types serves different purposes in fire simulation they are all the same in evacuation environment. Basically, navigational mesh (navmesh) is created within those entities. They can be connected with different types of DOOR entities (the only difference is the probability of being open in fire simulation) or HOLE entities (constantly open). Any obstacles or reserved areas should be subtracted from the navmesh with OBST entity. Keep in mind that in the distance of 0.3 m from each entity boundary there is a reserved area. Hence agents will not be able to walk right next to the wall or obstacle - they will always keeps this 0.3 m distance from navmesh boundaries. Remember not to draw too narrow corridors or isthmuses.
+
+
 ## Entities
 |Entity|Key|Name|Comment|
 |------|---|----|-------|
@@ -129,11 +132,11 @@ Deterministically placed fire. This room is room of fire origin in every iterati
 ### Staircase example
 Floor 0 (with final exit):
 
-<img src="https://github.com/aamks/aamks/assets/27781986/a1ee5861-e457-4aa1-b018-b9f5ec2e9d5b" width=200>
+<img src="https://github.com/aamks/aamks/assets/27781986/52deb4b8-8572-4bed-a412-a363d33c7de3" width=200>
 
 Upper floors (> 0):
 
-<img src="https://github.com/aamks/aamks/assets/27781986/6fad3dc3-cfbd-4a3d-a6d1-4c4f5ff1e878" width=200>
+<img src="https://github.com/aamks/aamks/assets/27781986/33bebeb0-1504-4a4c-a6cc-761cf8463d6a" width=200>
 
 
 ### Introduce queuing effect at final exit
