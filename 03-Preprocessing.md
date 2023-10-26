@@ -130,6 +130,7 @@ Deterministically placed fire. This room is room of fire origin in every iterati
 
 ## Hints
 ### Staircase example
+
 Floor 0 (with final exit):
 
 <img src="https://github.com/aamks/aamks/assets/27781986/52deb4b8-8572-4bed-a412-a363d33c7de3" width=200>
@@ -137,6 +138,10 @@ Floor 0 (with final exit):
 Upper floors (> 0):
 
 <img src="https://github.com/aamks/aamks/assets/27781986/33bebeb0-1504-4a4c-a6cc-761cf8463d6a" width=200>
+
+Remember that when producing navigational mesh (space available for agents to walk on) we introduce approx. 40 cm margin from obstacles. walls etc. It is due to avoid agents stuck in too narrow corridors, for example. Hence, if you want to use `FLOOR_TELEPORT` remember to left approx. 50 cm from obstacle to `FLOOR_TELEPORT` base.
+
+<img src="https://github.com/aamks/aamks/assets/27781986/90ae4660-c86a-45f1-8370-355a577529d8" width=200>
 
 
 ### Introduce queuing effect at final exit
