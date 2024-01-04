@@ -25,7 +25,7 @@ Using this framework user can assess individual and societal risk of incapacitat
 We use CFAST as the fire sub-model. Refer to their User's and Technical Reference Guides for more information on it and its limitations - https://pages.nist.gov/cfast/manuals.html.
 
 ## Evacuation sub-model
-RVO2 and navmesh technologies are used to model evacuation. No social behaviors are implemented at the moment. Current model is a hydraulic model with advanced collision-avoidance capabilities. (...)
+RVO2 and pynavmesh technologies are used to model evacuation process. No social behaviors are implemented at the moment. Current model is a simple hydraulic model with advanced collision-avoidance capabilities. AAMKS support movement on a plane and allows connections between two planes. That mechanism can be used for modeling mulltistorey objects and stairwells.
 
 ## Uncertainties
 Like every other modeling process fire risk assessment with AAMKS is burdened with some uncertainties. Usually user is not able to eliminate them, however being aware of the sources one can limit them and include in conclusions and judgments based on the results.
