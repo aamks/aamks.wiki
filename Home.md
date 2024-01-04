@@ -1,5 +1,7 @@
 **WIKI PAGES ARE CURRENTLY UNDER DEVELOPMENT**
 
+Welcome to the wiki pages of AAMKS. Current version is 2.0.0 released 2024-01-15.
+
 * To find basic information about AAMKS and other resources linked visit [01 Introduction](https://github.com/aamks/aamks/wiki/01-Introduction).
 
 * Installation guide can be found at [02 Installation](https://github.com/aamks/aamks/wiki/02-Installation).
