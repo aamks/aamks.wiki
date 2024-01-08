@@ -30,10 +30,12 @@ Available Safe Egress Time is reached when at least one agent reaches $FED=1$. H
 We use our own A-Evac model to calculate the egress process. This is simple hydraulic agent model with collision-avoiding implemented via RVO2 library. Also the model is in active development stage at the moment and major improvements will be introduced in the future. Although, the aim of the model will remain the same: to calculate the position of each agent at certain timestep. Detailed description of the model can be found [here].
 
 ### RSET (Required Safe Egress Time)
-The evacuation process is assumed to be finished when all evacuees escaped from building. This time is assumed to be _RSET (Required Safe Egrees Time)_ in the whole post-processing. 
+The evacuation process is assumed to be finished when all evacuees escaped from building. This time is  _RSET (Required Safe Egrees Time)_ in the whole post-processing. 
 
 However, there are particular and isolated cases when some agents are "stuck". In order to prevent endless evacuation due to the error that cannot be predicted we introduced also another criterion for RSET. If the first criterion (all out) is not met we assume RSET is the time when 98% of agents evacuated successfully plus 30 s. 
 
+On the other hand, if many evacuees do not egress this iteration is not taken into account when RSET distribution
+is calculated.
 
 ## Fractional Effective Dose (FED)
 Source for this subsection: Purser, D. and McAllister J. Assesment of Hazards to Occupants from Smoke, Toxic Gases and Heat [in:] Hurley, M. et al. SFPE Handbook of Fire Protection Engineering, vol. 3, 5th ed., 2016.

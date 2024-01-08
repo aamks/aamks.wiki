@@ -2,13 +2,24 @@
 
 # Initializing new multisimulation
 ## Adding a project
-The basic instance of multisimulation is project. It basically represents project in design terms, for example the building or fire zone. For example Fire Zone no. 2 of Sleep-well Hotel on The Moon. 
+The basic instance of multisimulation is a project. It basically represents project in design terms,
+for example a building or a fire zone. For example *Fire Zone no. 2 of Sleep-well Hotel on The Moon*. 
 ## Adding a scenario
-Within the project one can specify many scenarios (at least one). Those represents candidate designs for the project. For example engineer may consider three designs of corridors of exemplary Zone no. 2: with forced fire ventilation, wide but long and narrow but short - that will results in three scenarios of multisimulation.
+Within the project one can specify many scenarios (at least one). Those represents candidate designs
+for the project. For example engineer may consider three designs of corridors of exemplary *Zone no. 2*:
+with mechanical fire ventilation, wide but long and narrow but short - that will results in three scenarios
+of multisimulation.
+
+Note that scenarios within one project can be then postprocessed together and easily compared. There is
+no such an option for different projects in AAMKS postprocess framework. One can achive it, however, on
+his/her own with raw data.
 
 # Creating building layout
 ## Drawing in A-painter
-Choose the entity you want to draw. Most of them has rectangular shape. You can use keyboard shortcuts (lowercase letters in the left of each button), i.e. hit `r` to activate drawing ROOM entities. Note that A-painter use centimeters as length unit. Use `Help` in the upper right corner to learn more.
+Choose the entity you want to draw. Most of them has rectangular shape. You can use keyboard shortcuts 
+(lowercase letters in the left of each button), i.e. hit `r` to activate drawing ROOM entities. Note that
+A-painter use centimeters as length unit. Stick to the positive part of coordinates system and no, two
+ minuses do not result in plus :). Use `Help` in the upper right corner to learn more.
 
 There are four types of entities that are available to agents to walk on: ROOM, COR, HALL and STAI. Although those types serves different purposes in fire simulation they are all the same in evacuation environment. Basically, navigational mesh (navmesh) is created within those entities. They can be connected with different types of DOOR entities (the only difference is the probability of being open in fire simulation) or HOLE entities (constantly open). Any obstacles or reserved areas should be subtracted from the navmesh with OBST entity. Keep in mind that in the distance of 0.3 m from each entity boundary there is a reserved area. Hence agents will not be able to walk right next to the wall or obstacle - they will always keeps this 0.3 m distance from navmesh boundaries. Remember not to draw too narrow corridors or isthmuses.
 
@@ -139,24 +150,21 @@ Upper floors (> 0):
 
 <img src="https://github.com/aamks/aamks/assets/27781986/33bebeb0-1504-4a4c-a6cc-761cf8463d6a" width=200>
 
-Remember that when producing navigational mesh (space available for agents to walk on) we introduce approx. 40 cm margin from obstacles. walls etc. It is due to avoid agents stuck in too narrow corridors, for example. Hence, if you want to use `FLOOR_TELEPORT` remember to left approx. 50 cm from obstacle to `FLOOR_TELEPORT` base.
+Remember that when producing navigational mesh (space available for agents to walk on) we introduce approx. 40 cm 
+margin from obstacles. walls etc. It is due to avoid agents stuck in too narrow corridors, for example. Hence, if
+you want to use `FLOOR_TELEPORT` remember to left approx. 50 cm from obstacle to `FLOOR_TELEPORT` base.
 
 <img src="https://github.com/aamks/aamks/assets/27781986/90ae4660-c86a-45f1-8370-355a577529d8" width=200>
 
-
-### Introduce queuing effect at final exit
-
-Agents are removed form the simulation (marked as egressed) if they are in 50 px distance form the door. If you want them to queue at final exit add narrow (>50 px) corridor with compartment-wide door **behind** final exit (see picture below). Agents will be removed from the floor when they threaded their way through the final exit of yours.
-
-![image](https://github.com/aamks/aamks/assets/27781986/6e32c1a9-637c-4f77-8347-602993b5bb8e)
-
-
-
-
 # Project form
-Easy mode has some default values prescribed, however **is not supported at the moment**. Switching to advanced mode allows to control all variables of the multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of British standards and affects pre-evacuation time and some fire parameters...
+Easy mode has some default values prescribed. Switching to advanced mode allows to control all variables of the
+ multisimulation. Variables not visible in easy mode are marked with "*" and default values are given. Moreover in 
+easy mode one can implicitly choose some variables by setting _Building profile_. It follows the guidance of
+ British standards and affects distributions of pre-evacuation time, fire growth rate and heat release rate density. 
 
-**Keep in mind that default values are only literature-based suggestions and are certainly not suitable for all real-word cases. We strongly advise users to perform their own research and choose input values with full awareness.**
+*Keep in mind that default values are only literature-based suggestions and are certainly not suitable for all
+ real-word cases. We strongly advise users to perform their own research and choose input values with full 
+awareness.*
 
 ## General settings
 
@@ -166,23 +174,33 @@ Number of simulations (iterations) to be performed in this scenario. More simula
 _Natural number_. 
 
 ### Simulation time
-Maximum duration time of each iteration in . This time is used for fire sub-model simulations (fixed) and for evacuation simulation (can be shorter if all evacuees egressed).
+Maximum duration time of each iteration. This time is used for fire sub-model simulations (fixed) and for
+evacuation simulation (can be shorter if all evacuees egressed).
 
 _Natural number_ $[s]$.
 
 ### Fire model
-Choose between zone (`CFAST`) and field (`FDS`) model or do not model fire at all (option for developers). At the moment only `CFAST` is supported.
+Choose between zone (`CFAST`) and field (`FDS`) model or do not model fire at all (option for developers).
+ At the moment only `CFAST` is supported.
 
 ## Fire sub-model
-CFAST is used as a fire sub-model. CFAST parameters are drawn from distributions or fixed values specified by the user in the form.
+CFAST is used as a fire sub-model. CFAST parameters are drawn from distributions or fixed values specified by
+ the user in the form.
 
-Heat release rate (HRR) is time-dependent and limited with the compartment area, fire load, ventilation conditions and fire service operations (Pareto distribution or advanced "rescue" sub-model). The area of fire is also time-dependent and follows HRR function with regard to Heat Release Rate Per Unit Area (HRRPUA). Fuel to be burnt is chosen (fixed in all iterations), drawn from the set of default molecules or user-specified. Yields of fire effluents are linked to the molecule and also ventilation dependent.
+Heat release rate (HRR) is time-dependent and limited by fire load, compartment area or ventilation 
+conditions (acc. to Thomas' equation) and fire service operations (empirical Pareto distribution or advanced
+ "rescue" sub-model). The area of fire is also time-dependent and follows HRR function with regard to Heat
+ Release Rate Per Unit Area (HRRPUA). Fuel to be burnt is chosen by user (fixed in all iterations), drawn from
+ the set of default molecules or user-specified. Yields of fire effluents are linked to the molecule and also
+ ventilation dependent.
 
 Structural material properties are fixed in all iterations.
 
-Openings' state is drawn from the Bernoulli distributions (depends on outdoor temperature for windows) and constant in the iteration. Evacuation sub-model does not affect fire sub-model. Hence, it is possible (quite common in fact) that agents use the door from fire compartment but for fire model they are constantly closed.
+Openings' state is drawn from the Bernoulli distributions and depends on outdoor temperature for windows. Doors
+are opened after 1st percentile of pre-evacuation time period, where others are constant throughout the
+multisimulation iteration. Evacuation sub-model does not affect fire sub-model. Hence, it is possible (quite
+ common in fact) that agents use the door from fire compartment but for fire model they are constantly closed.
 
-_more general comments and descriptions to be added_
 
 ### *Indoor temperature
 Parameters of normal distribution of initial indoor temperature.
@@ -353,8 +371,13 @@ _Real numbers_ $\geq 0$ $[MJ/m^2]$
 ## Evacuation sub-model
 
 ### *Dispatch evacuee mode
-Evacuees can be dispatched in 
-_Default: random._
+Evacuees can be dispatched in three patterns: manual+probabilistic, probabilistic+manual, manual. 
+* manual+probabilistic - evacuees inserted manually in Apainter are placed with highest priority, then
+AAMKS randomly add others to achieve specified density.
+* probabilistic+manual - similar to above but in the first place AAMKS randomly fill compartments with
+agents and then add those placed by user.
+* manual - only evacuees drawn by user will be added to the simulation.
+_Default: manual+probabilistic_
 
 ### *Alarming time
 Normal distribution. Should be set to zero when alarm is instantly announced in the whole area.
@@ -362,14 +385,14 @@ Normal distribution. Should be set to zero when alarm is instantly announced in 
 _Default:_ $\bar{t_a}=0$, $\sigma_{t_a}=0$.
 
 ### *Pre-evacuation time
-Log-normal distribution of pre-evacuation time. 
+Log-normal distribution of pre-evacuation time. Alternatively, 1st and 99th percentile can be specified. 
 
 _Real numbers_ $[s]$_; default: depending on building type._
 
 ### *Pre-evacuation time in fire origin
-Log-normal distribution of pre-evacuation time in the compartment of fire-origin. 
+Log-normal distribution of pre-evacuation time in the compartment of fire-origin. Alternatively, 1st and 99th percentile can be specified 
 
-_Real numbers_ $[s]$_; default: (15, 5)._
+_Real numbers_ $[s]$_; default: (none, none, 10, 60)._
 
 ### *Horizontal speed
 Parameters of normal distribution of the default horizontal speed of an agent. 
