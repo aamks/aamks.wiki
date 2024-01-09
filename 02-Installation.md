@@ -33,8 +33,7 @@ of calculations.
 3. Set up server configuration - run `server_install.sh`. Check all the settings and proceed. Use `--help` if you are
  not sure what do do next.
 
-4. Share `/home/aamks_users` in your local network. This is the location where all output files will be stored.
-Usually it requires adding relevant line to `/etc/exports`. 
+4. Share `/home/aamks_users` in your local network. This is the location where all output files will be stored. Configure an NFS Server on the server machine and mount this location in `/mnt/aamks_users` on the workers. Usually it requires adding relevant line to `/etc/exports`. 
 
 5. Alter your `postgresql` settings. It will allow web GUI and workers to log data into it. Change authentication
 method for `aamks` database to `md5`. Usually it requires adding/changing relevant line in
