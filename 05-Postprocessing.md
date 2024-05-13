@@ -42,7 +42,7 @@ Source for this subsection: Purser, D. and McAllister J. Assesment of Hazards to
 
 To assess the impact of fire effluents to each evacuee we use Fractional Effective Dose (FED) concept. It states that incapacitating effects of those species ($FED_{CO}$, $FED_{HCN}$, $FED_{HCl}$, $FED_{O_2}$) are mainly additive. However, effect of asphyxants and toxins has to be multiplied by factor of hyperventilation $V_{CO_2}$ caused by rise in carbon dioxide concentration and breathing rate $V_E$. General term for total fractional effective dose $FED_{tot}$ absorbed by an agent form time $t_1$ to $t_2$ is presented below.
 
-$$FED_{tot}= \int_{t_1}^{t_2}((FED_{CO} + FED_{HCN} + FED_{HCl} \cdot V_{CO_2} \cdot V_E + FED_{O_2}) dt$$
+$$FED_{tot}= \int_{t_1}^{t_2}((FED_{CO} + FED_{HCN} + FED_{HCl}) \cdot V_{CO_2} \cdot V_E + FED_{O_2}) dt$$
 
 where each component is described below.
 
