@@ -51,7 +51,7 @@ $FED_{tot}$ is calculated for each individual separately for each time step of e
 ### Model of carbon monoxide component
 Additional references for this subsection: R.D. Stewart, “The Effects of Carbon Monoxide on Man,” Journal of Combustion Toxicology, 1, pp. 167–176 (1974) and  R.D. Stewart et al., “Experimental Human Exposure to High Concentrations of Carbon Monoxide,” Archives of Environmental Health, 26, p. 1 (1973).
 
-Stewart equation was used to model asphyxiating effect of $CO$. It relates $CO$ concentration at given location and time to the level of carboxyhemoglobin $`\%COHb`$ present in blood of victims. Reference level of carboxyhemoglobin that causes incapacitation $`\%COHb_{inc}`$ depends on the activity level: resting, walking or climbing stairs and is 40 %CHb, 30 %CHb and 20 %CHb respectively. At this stage second activity level (40 %CHb) is assumed for whole simulation time.
+Stewart equation was used to model asphyxiating effect of $CO$. It relates $CO$ concentration at given location and time to the level of carboxyhemoglobin $`\%COHb`$ present in blood of victims. Reference level of carboxyhemoglobin that causes incapacitation $`\%COHb_{inc}`$ depends on the activity level: resting, walking or climbing stairs and is 40 %CHb, 30 %CHb and 20 %CHb respectively.
 
 $`$`FED_{CO}= \frac{3.317\times10^{-5} \cdot {C_{CO}}^{1.036}}{`\%COHb_{inc}`}`$`$
 
